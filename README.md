@@ -1,25 +1,39 @@
 # Kayeli's King Net — site vitrine
 
-Site statique (HTML/CSS/JS, sans dépendance ni build) de l'entreprise de nettoyage Kayeli's King Net.
+Site statique (HTML/CSS/JS, sans dépendance) de l'entreprise de nettoyage Kayeli's King Net.
+Palette du flyer : bleu nuit / bleu roi + or. Polices : Playfair Display + Manrope.
 
 ## Pages
-- `index.html` — Accueil
-- `services.html` — Les 6 services (ancres `#menage`, `#industriel`, `#vitres`, `#bureaux`, `#travaux`, `#logements`)
+- `index.html` — Accueil (diaporama plein écran, services interactifs, particuliers/professionnels, étapes, engagements)
+- `services.html` — Les 6 services, sommaire collant avec suivi du défilement
 - `professionnels.html` — Offre entreprises
-- `a-propos.html` — Présentation et valeurs
-- `devis.html` — Demande de devis gratuit (`devis.html?service=vitres` présélectionne un service)
-- `contact.html` — Coordonnées, formulaire et FAQ
+- `a-propos.html` — Histoire et valeurs
+- `devis.html` — Demande de devis en 3 étapes (`devis.html?service=vitres` présélectionne un service)
+- `contact.html` — Coordonnées, formulaire, FAQ
+
+## Modifier le contenu
+Les pages sont générées par `tools/build.py` (textes, services, coordonnées en haut du fichier) :
+```
+python3 tools/build.py
+```
+Les fichiers HTML générés sont commités : aucun build n'est nécessaire pour héberger le site.
 
 ## Formulaires
-Le site étant statique, les formulaires ouvrent la messagerie du visiteur avec un e-mail prérempli vers kayelisknet@gmail.com.
-Pour un envoi direct (sans messagerie), brancher un service de formulaire ou une petite API.
+Site statique : l'envoi ouvre la messagerie du visiteur avec un e-mail prérempli vers kayelisknet@gmail.com.
+Pour un envoi direct, brancher un service de formulaire ou une petite API.
 
 ## Aperçu local
 ```
 python3 -m http.server 8000
 ```
 
+## Photos
+`assets/img/photos/` : photos Unsplash (licence Unsplash, usage commercial autorisé, sans attribution obligatoire).
+IDs : MnN0VKOPNNs, m0B-uK0GNAM, AgK_XAqSbfk, ilbLEHMhxMA, _E57drbmb20, 6I0di73uRdw, K9DZz7B8sCU, AQl-J19ocWE, LdzsHY_6In4, Pk9dZzdNdz8, PBnyuJYIc8I
+(page : `https://unsplash.com/photos/<ID>`).
+`assets/img/equipe-kayelis*.jpg` : extraits du flyer de l'entreprise.
+
 ## À compléter avant mise en ligne
 - Page mentions légales (raison sociale, SIRET, adresse, hébergeur) — obligatoire en France
 - Zone d'intervention (ville / département)
-- Nom de domaine (balises canonical, sitemap)
+- Nom de domaine (canonical, sitemap)

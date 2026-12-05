@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Devis gratuit — Kayeli's King Net</title>
 <meta name="description" content="Demandez votre devis de nettoyage gratuit et sans engagement : ménage, bureaux, vitres, nettoyage industriel, fin de chantier, appartements et maisons.">
-<meta name="theme-color" content="#071340">
+<meta name="theme-color" content="#040b26">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Kayeli's King Net">
@@ -14,28 +14,19 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="page-devis">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<div class="topbar">
-  <div class="container">
-    <span class="tagline">Propreté • Confiance • Excellence</span>
-    <div class="topbar-links">
-      <a href="tel:+33752502490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 52 50 24 90</a>
-      <a href="tel:+33746368935"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 46 36 89 35</a>
-      <a href="mailto:kayelisknet@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg> kayelisknet@gmail.com</a>
-    </div>
-  </div>
-</div>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Kayeli's King Net — accueil">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
   <defs><linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".45" stop-color="#e0b24c"/><stop offset=".7" stop-color="#b8862a"/><stop offset="1" stop-color="#f4d77e"/></linearGradient></defs>
-  <circle cx="32" cy="32" r="30" fill="#0b1d5c" stroke="url(#lg-gold)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="30" fill="#0b1d5c" stroke="url(#lg-gold)" stroke-width="2"/>
   <path d="M15 42 12.5 22l10 8.5L32 15l9.5 15.5 10-8.5L49 42z" fill="url(#lg-gold)"/>
   <rect x="15" y="44.5" width="34" height="4.5" rx="1.5" fill="url(#lg-gold)"/>
   <circle cx="12.5" cy="21" r="2.6" fill="#f4d77e"/><circle cx="32" cy="13.5" r="2.8" fill="#f4d77e"/><circle cx="51.5" cy="21" r="2.6" fill="#f4d77e"/>
@@ -43,113 +34,97 @@
 </svg>
       <span class="brand-name"><span class="b1 gold-text">Kayeli’s</span><span class="b2">KING NET</span></span>
     </a>
-    <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="index.html">Accueil</a><a href="services.html">Services</a><a href="professionnels.html">Professionnels</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
-      <a class="btn btn-gold btn-sm" href="devis.html" aria-current="page">Devis gratuit</a>
+      <a class="btn btn-gold btn-sm magnetic" href="devis.html">Devis gratuit <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="nav-phone"><a href="tel:+33752502490">07 52 50 24 90</a><a href="tel:+33746368935">07 46 36 89 35</a></div>
     </nav>
   </div>
 </header>
 <main id="contenu">
 
-<section class="page-hero">
+<section class="page-hero on-dark tall">
+  <div class="bg" data-parallax="0.12"><img src="assets/img/photos/facade.webp" width="2000" height="1333" alt="" fetchpriority="high"></div>
   <div class="container">
-    <p class="breadcrumb"><a href="index.html">Accueil</a> &nbsp;/&nbsp; Devis gratuit</p>
-    <p class="eyebrow">Gratuit et sans engagement</p>
-    <h1>Demandez votre devis de nettoyage</h1>
-    <p>Décrivez votre besoin en quelques lignes : nous revenons vers vous rapidement avec une proposition adaptée.</p>
+    <p class="crumbs fade-up"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> Devis gratuit</p>
+    <p class="eyebrow fade-up d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z"/><path d="M3 21h18"/></svg> Gratuit et sans engagement</p>
+    <h1 class="fade-up d2">Votre devis <span class='gold-text i'>en 3 étapes</span></h1>
+    <p class="lead fade-up d3">Décrivez votre besoin en moins de deux minutes : nous revenons vers vous rapidement avec une proposition adaptée.</p>
     
   </div>
 </section>
-<section class="section">
-  <div class="container form-wrap">
+<section class="section" style="padding-top:0">
+  <div class="container form-shell overlap">
     <div class="form-card reveal">
-      <form data-mailto="kayelisknet@gmail.com" data-subject="Demande de devis" novalidate>
-        <div class="form-grid">
-          <div class="field full">
-            <fieldset name="services" data-label="Services souhaités">
-              <legend>Quel(s) service(s) vous intéresse(nt)&nbsp;?</legend>
-              <div class="chips"><label class="chip"><input type="checkbox" name="services" value="menage" data-title="Ménage à domicile et en entreprise"><span>Ménage à domicile et en entreprise</span></label><label class="chip"><input type="checkbox" name="services" value="industriel" data-title="Nettoyage industriel"><span>Nettoyage industriel</span></label><label class="chip"><input type="checkbox" name="services" value="vitres" data-title="Nettoyage de vitres"><span>Nettoyage de vitres</span></label><label class="chip"><input type="checkbox" name="services" value="bureaux" data-title="Bureaux & locaux professionnels"><span>Bureaux & locaux professionnels</span></label><label class="chip"><input type="checkbox" name="services" value="travaux" data-title="Remise en état après travaux"><span>Remise en état après travaux</span></label><label class="chip"><input type="checkbox" name="services" value="logements" data-title="Appartements & maisons"><span>Appartements & maisons</span></label></div>
-            </fieldset>
-          </div>
-          <div class="field">
-            <label for="type">Vous êtes <span class="req">*</span></label>
-            <select id="type" name="type" data-label="Type de client" required>
-              <option value="">Choisir…</option>
-              <option>Particulier</option>
-              <option>Entreprise / professionnel</option>
-              <option>Syndic / gestionnaire</option>
-              <option>Autre</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="frequence">Fréquence</label>
-            <select id="frequence" name="frequence" data-label="Fréquence">
-              <option value="">Choisir…</option>
-              <option>Intervention ponctuelle</option>
-              <option>Chaque semaine</option>
-              <option>Plusieurs fois par semaine</option>
-              <option>Chaque mois</option>
-              <option>À définir ensemble</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="ville">Ville / code postal <span class="req">*</span></label>
-            <input id="ville" name="ville" data-label="Lieu d'intervention" autocomplete="address-level2" required>
-          </div>
-          <div class="field">
-            <label for="surface">Surface approximative (m²)</label>
-            <input id="surface" name="surface" data-label="Surface (m²)" inputmode="numeric">
-          </div>
-          <div class="field full">
-            <label for="date">Date souhaitée</label>
-            <input id="date" name="date" data-label="Date souhaitée" placeholder="Ex. : dès que possible, semaine prochaine, le 15…">
-          </div>
-          <div class="field full">
-            <label for="message">Votre besoin <span class="req">*</span></label>
-            <textarea id="message" name="message" data-label="Description du besoin" required placeholder="Type de lieu, nombre de pièces, état actuel, contraintes d’accès ou d’horaires…"></textarea>
-          </div>
-          <div class="field">
-            <label for="nom">Nom et prénom <span class="req">*</span></label>
-            <input id="nom" name="nom" data-label="Nom" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="societe">Société (si professionnel)</label>
-            <input id="societe" name="societe" data-label="Société" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="tel">Téléphone <span class="req">*</span></label>
-            <input id="tel" name="tel" type="tel" data-label="Téléphone" autocomplete="tel" required>
-          </div>
-          <div class="field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" data-label="E-mail" autocomplete="email">
-          </div>
-          <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="full consent">
-            <input id="rgpd" type="checkbox" required>
-            <label for="rgpd">J’accepte que les informations saisies soient utilisées pour me recontacter au sujet de ma demande de devis.</label>
-          </div>
-          <div class="full"><button class="btn btn-gold" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Envoyer ma demande de devis</button></div>
+      <form data-mailto="kayelisknet@gmail.com" data-subject="Demande de devis" data-steps novalidate>
+        <ol class="stepper" aria-label="Étapes du formulaire">
+          <li class="current" aria-current="step"><div class="bar"><span></span></div><span class="lbl">1. Votre besoin</span></li>
+          <li><div class="bar"><span></span></div><span class="lbl">2. Le lieu</span></li>
+          <li><div class="bar"><span></span></div><span class="lbl">3. Vos coordonnées</span></li>
+        </ol>
+
+        <div class="step-pane">
+          <p class="step-title">Quel(s) service(s) vous intéresse(nt)&nbsp;?</p>
+          <fieldset class="field" name="services" data-label="Services souhaités" data-min-checked="1">
+            <legend class="sr-only">Services souhaités</legend>
+            <div class="choice-grid"><label class="choice"><input type="checkbox" name="services" value="menage" data-title="Ménage à domicile et en entreprise"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Ménage à domicile et en entreprise</span></span></label><label class="choice"><input type="checkbox" name="services" value="industriel" data-title="Nettoyage industriel"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg><span>Nettoyage industriel</span></span></label><label class="choice"><input type="checkbox" name="services" value="vitres" data-title="Nettoyage de vitres"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><path d="m15 6 3 3M14.5 8.5l1.5 1.5"/></svg><span>Nettoyage de vitres</span></span></label><label class="choice"><input type="checkbox" name="services" value="bureaux" data-title="Bureaux & locaux professionnels"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10"/><path d="M8 7h3M8 11h3M8 15h3M3 21h18"/></svg><span>Bureaux & locaux professionnels</span></span></label><label class="choice"><input type="checkbox" name="services" value="travaux" data-title="Remise en état après travaux"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h5v2.5a2 2 0 0 1 1 1.7V21H8v-7.8a2 2 0 0 1 1-1.7z"/><path d="M10 9V6h4l3 2"/><path d="M10 6V4h3"/><path d="M19 4h.01M21 6h.01M21 2h.01"/></svg><span>Remise en état après travaux</span></span></label><label class="choice"><input type="checkbox" name="services" value="logements" data-title="Appartements & maisons"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="14" rx="1"/><rect x="11" y="3" width="10" height="18" rx="1"/><path d="M6 11h2M6 15h2M14 7h2M18 7h.01M14 11h2M18 11h.01M14 15h2M18 15h.01"/></svg><span>Appartements & maisons</span></span></label></div>
+            <p class="err">Choisissez au moins un service.</p>
+          </fieldset>
+          <fieldset class="field" style="margin-top:1.8rem" data-label="Type de client">
+            <legend class="legend">Vous êtes <span class="req">*</span></legend>
+            <div class="choice-row"><label class="choice"><input type="radio" name="type" value="Particulier" required><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Particulier</span></span></label><label class="choice"><input type="radio" name="type" value="Entreprise / professionnel"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Entreprise / professionnel</span></span></label><label class="choice"><input type="radio" name="type" value="Syndic / gestionnaire"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="14" rx="1"/><rect x="11" y="3" width="10" height="18" rx="1"/><path d="M6 11h2M6 15h2M14 7h2M18 7h.01M14 11h2M18 11h.01M14 15h2M18 15h.01"/></svg><span>Syndic / gestionnaire</span></span></label><label class="choice"><input type="radio" name="type" value="Autre"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 4 1.9 5.5 6 6-4.1.5-5.5 2-6 6-.5-4-1.9-5.5-6-6 4.1-.5 5.5-2 6-6z"/><path d="M19 15c.2 1.5.8 2.1 2.2 2.3-1.4.2-2 .8-2.2 2.2-.2-1.4-.8-2-2.2-2.2 1.4-.2 2-.8 2.2-2.3z"/></svg><span>Autre</span></span></label></div>
+            <p class="err">Indiquez le type de client.</p>
+          </fieldset>
+          <div class="form-nav"><span class="spacer"></span><button class="btn btn-gold magnetic" type="button" data-next>Continuer <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
-        <p class="form-note">Les champs marqués <span class="req" style="color:var(--gold-dark)">*</span> sont obligatoires. En cliquant sur « Envoyer », votre messagerie s’ouvre avec votre demande préremplie.</p>
-        <div class="form-status" role="status" aria-live="polite"></div>
+
+        <div class="step-pane" hidden>
+          <p class="step-title">Parlez-nous du lieu</p>
+          <div class="form-grid">
+            <div class="field"><label for="ville">Ville / code postal <span class="req">*</span></label><input id="ville" name="ville" data-label="Lieu d'intervention" autocomplete="address-level2" required><p class="err">Indiquez la ville ou le code postal.</p></div>
+            <div class="field"><label for="surface">Surface approximative (m²)</label><input id="surface" name="surface" data-label="Surface (m²)" inputmode="numeric"></div>
+            <div class="field"><label for="frequence">Fréquence</label>
+              <select id="frequence" name="frequence" data-label="Fréquence">
+                <option value="">Choisir…</option><option>Intervention ponctuelle</option><option>Chaque semaine</option><option>Plusieurs fois par semaine</option><option>Chaque mois</option><option>À définir ensemble</option>
+              </select></div>
+            <div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" data-label="Date souhaitée" placeholder="Dès que possible, le 15…"></div>
+            <div class="field full"><label for="message">Décrivez votre besoin <span class="req">*</span></label><textarea id="message" name="message" data-label="Description du besoin" required placeholder="Type de lieu, nombre de pièces, état actuel, contraintes d’accès ou d’horaires…"></textarea><p class="err">Décrivez brièvement votre besoin.</p></div>
+          </div>
+          <div class="form-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-gold magnetic" type="button" data-next>Continuer <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="step-pane" hidden>
+          <p class="step-title">Comment vous recontacter&nbsp;?</p>
+          <div class="recap"><p class="rt">Récapitulatif</p><dl data-recap></dl></div>
+          <div class="form-grid">
+            <div class="field"><label for="nom">Nom et prénom <span class="req">*</span></label><input id="nom" name="nom" data-label="Nom" autocomplete="name" required><p class="err">Indiquez votre nom.</p></div>
+            <div class="field"><label for="societe">Société (si professionnel)</label><input id="societe" name="societe" data-label="Société" autocomplete="organization"></div>
+            <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input id="tel" name="tel" type="tel" data-label="Téléphone" autocomplete="tel" required pattern="[\d\s+.\-\(\)]{8,}"><p class="err">Indiquez un numéro valide.</p></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" data-label="E-mail" autocomplete="email"><p class="err">Adresse e-mail invalide.</p></div>
+            <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="full consent"><input id="rgpd" type="checkbox" required><label for="rgpd">J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande de devis.</label></div>
+          </div>
+          <div class="form-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-gold magnetic" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Envoyer ma demande</button></div>
+          <p class="form-note">En cliquant sur « Envoyer », votre messagerie s’ouvre avec votre demande préremplie.</p>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </div>
       </form>
     </div>
-    <aside class="aside-card reveal">
+    <aside class="aside-dark reveal" style="--d:.1s">
       <h3>Et ensuite&nbsp;?</h3>
-      <ul class="checklist">
+      <ol class="steps-mini">
         <li>Nous étudions votre demande</li>
         <li>Nous vous recontactons rapidement pour préciser le besoin</li>
         <li>Vous recevez un devis gratuit et sans engagement</li>
         <li>Nous planifions l’intervention à votre convenance</li>
-      </ul>
+      </ol>
       <hr>
-      <p style="margin-bottom:.6rem">Vous préférez nous appeler&nbsp;?</p>
-      <a class="phone-big" href="tel:+33752502490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 52 50 24 90</a>
-      <a class="phone-big" href="tel:+33746368935" style="margin-top:.4rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 46 36 89 35</a>
+      <p style="margin-bottom:.4rem">Vous préférez nous appeler&nbsp;?</p>
+      <a class="tel" href="tel:+33752502490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 52 50 24 90</a>
+      <a class="tel" href="tel:+33746368935"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 07 46 36 89 35</a>
       <hr>
-      <a href="mailto:kayelisknet@gmail.com" style="color:var(--gold-light);font-weight:700;word-break:break-all">kayelisknet@gmail.com</a>
+      <a class="mail" href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a>
     </aside>
   </div>
 </section>
@@ -157,12 +132,12 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-top">
       <div>
         <a class="brand" href="index.html" aria-label="Kayeli's King Net — accueil">
           <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
   <defs><linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".45" stop-color="#e0b24c"/><stop offset=".7" stop-color="#b8862a"/><stop offset="1" stop-color="#f4d77e"/></linearGradient></defs>
-  <circle cx="32" cy="32" r="30" fill="#0b1d5c" stroke="url(#lg-gold)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="30" fill="#0b1d5c" stroke="url(#lg-gold)" stroke-width="2"/>
   <path d="M15 42 12.5 22l10 8.5L32 15l9.5 15.5 10-8.5L49 42z" fill="url(#lg-gold)"/>
   <rect x="15" y="44.5" width="34" height="4.5" rx="1.5" fill="url(#lg-gold)"/>
   <circle cx="12.5" cy="21" r="2.6" fill="#f4d77e"/><circle cx="32" cy="13.5" r="2.8" fill="#f4d77e"/><circle cx="51.5" cy="21" r="2.6" fill="#f4d77e"/>
@@ -173,36 +148,30 @@
         <p class="footer-tag">Votre partenaire propreté en toute confiance&nbsp;!</p>
         <p>Ménage, nettoyage professionnel et industriel, vitres et remise en état après travaux, pour les particuliers comme pour les entreprises.</p>
       </div>
-      <div>
-        <h4>Services</h4>
-        <ul><li><a href="services.html#menage">Ménage à domicile et en entreprise</a></li><li><a href="services.html#industriel">Nettoyage industriel</a></li><li><a href="services.html#vitres">Nettoyage de vitres</a></li><li><a href="services.html#bureaux">Bureaux & locaux professionnels</a></li><li><a href="services.html#travaux">Remise en état après travaux</a></li><li><a href="services.html#logements">Appartements & maisons</a></li></ul>
-      </div>
-      <div>
-        <h4>Le site</h4>
-        <ul>
-          <li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="professionnels.html">Professionnels</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li>
-          <li><a href="devis.html">Devis gratuit</a></li>
-        </ul>
-      </div>
+      <div><h4>Services</h4><ul><li><a href="services.html#menage">Ménage à domicile et en entreprise</a></li><li><a href="services.html#industriel">Nettoyage industriel</a></li><li><a href="services.html#vitres">Nettoyage de vitres</a></li><li><a href="services.html#bureaux">Bureaux & locaux professionnels</a></li><li><a href="services.html#travaux">Remise en état après travaux</a></li><li><a href="services.html#logements">Appartements & maisons</a></li></ul></div>
+      <div><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="professionnels.html">Professionnels</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Devis gratuit</a></li></ul></div>
       <div>
         <h4>Contact</h4>
         <ul class="footer-contact">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33752502490">07 52 50 24 90</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33746368935">07 46 36 89 35</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33752502490">07 52 50 24 90</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33746368935">07 46 36 89 35</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a></li>
         </ul>
-        <p style="margin-top:1.4rem"><a class="btn btn-gold btn-sm" href="devis.html">Devis gratuit</a></p>
+        <p style="margin-top:1.6rem"><a class="btn btn-gold btn-sm" href="devis.html">Demander un devis <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </div>
+    <div class="footer-word" aria-hidden="true">Kayeli’s King Net</div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Kayeli’s King Net. Tous droits réservés.</span>
-      <span class="script" style="color:var(--gold-light)">Propreté • Confiance • Excellence</span>
+      <span style="font-family:var(--serif);font-style:italic;color:var(--gold-300)">Propreté • Confiance • Excellence</span>
     </div>
   </div>
 </footer>
+<a class="fab-call" href="tel:+33752502490" aria-label="Appeler le 07 52 50 24 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<button class="to-top" type="button" aria-label="Revenir en haut de la page"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <nav class="mobile-cta" aria-label="Contact rapide">
-  <a href="tel:+33752502490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Appeler</a>
-  <a href="devis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Devis gratuit</a>
+  <a href="tel:+33752502490"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Appeler</a>
+  <a href="devis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Devis gratuit</a>
 </nav>
 <script src="assets/js/main.js" defer></script>
 </body>
