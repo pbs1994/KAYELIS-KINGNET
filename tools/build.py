@@ -60,7 +60,7 @@ SERVICES = [
     ("menage", "home", "Ménage à domicile et en entreprise", "Particuliers & professionnels",
      "Un intérieur ou un espace de travail entretenu avec soin, à la fréquence qui vous convient.",
      "Nous prenons en charge l'entretien de votre logement ou de vos locaux : dépoussiérage, sols, cuisine, sanitaires, espaces communs. Vous retrouvez un lieu propre et sain, sans y consacrer votre temps.",
-     ["Dépoussiérage des surfaces et du mobilier", "Aspiration et lavage des sols", "Cuisine et sanitaires désinfectés", "Intervention ponctuelle ou régulière"], "cuisine"),
+     ["Dépoussiérage des surfaces et du mobilier", "Aspiration et lavage des sols", "Cuisine et sanitaires désinfectés", "Intervention ponctuelle ou régulière"], "menage"),
     ("industriel", "factory", "Nettoyage industriel", "Entrepôts, ateliers, sites de production",
      "Des sites industriels et techniques remis au propre, dans le respect de vos contraintes d'activité.",
      "Ateliers, entrepôts, zones de stockage ou de production : nous adaptons nos méthodes et notre matériel à la nature de vos surfaces et au rythme de votre activité, pour un environnement de travail propre et plus sûr.",
@@ -94,7 +94,18 @@ NAV = [("index.html", "Accueil"), ("services.html", "Services"), ("professionnel
        ("a-propos.html", "À propos"), ("contact.html", "Contact")]
 
 
+def _size(name, w, h):
+    """Dimensions réelles de l'image (évite les décalages de mise en page)."""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, P, name + ".webp")) as im:
+            return im.size
+    except Exception:
+        return w, h
+
+
 def img(name, alt, w=1400, h=934, cls="", eager=False, extra=""):
+    w, h = _size(name, w, h)
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return f'<img{c} src="{P}{name}.webp" width="{w}" height="{h}" alt="{alt}" {load}{extra}>'
@@ -348,7 +359,7 @@ def index():
       </div>
     </div>
     <div class="aud-panel" id="panel-part" role="tabpanel" aria-labelledby="tab-part">
-      <div class="aud-media">{img("logements", "Salon d'appartement lumineux et rangé", 1400, 933)}
+      <div class="aud-media">{img("logements", "Intervenante passant l'aspirateur sur un pouf dans un appartement")}
         <div class="float-card floaty"><span class="ico">{I["home"]}</span><span><strong>Chez vous</strong><small>Appartements, maisons, studios</small></span></div>
       </div>
       <div>
@@ -364,7 +375,7 @@ def index():
       </div>
     </div>
     <div class="aud-panel" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" hidden>
-      <div class="aud-media">{img("hero-bureau", "Espace de bureaux moderne et propre", 2000, 1333)}
+      <div class="aud-media">{img("pro-entretien", "Agent d'entretien lavant le sol d'un couloir professionnel")}
         <div class="float-card floaty"><span class="ico">{I["office"]}</span><span><strong>Vos locaux</strong><small>Bureaux, commerces, sites industriels</small></span></div>
       </div>
       <div>
@@ -435,8 +446,7 @@ def services():
     chips = "".join(f'<a href="#{s[0]}">{s[2]}</a>' for s in SERVICES)
     blocks = []
     for n, (k, i, t, who, short, long, bullets, im) in enumerate(SERVICES):
-        tall = im in ("vitres", "travaux")
-        w, h = (1200, 1800) if tall else (1400, 934)
+        w, h = 1400, 934
         blocks.append(f'''
       <article class="svc" id="{k}">
         <div class="svc-media reveal-img">{img(im, t, w, h)}<span class="idx">{I[i]}</span></div>
@@ -478,9 +488,9 @@ def services():
 
 def pro():
     sectors = [("office", "Bureaux & sièges", "Open spaces, bureaux individuels, salles de réunion, espaces d’accueil.", "bureaux", 1400, 902),
-               ("building", "Commerces & cabinets", "Boutiques, vitrines, cabinets et lieux recevant du public.", "open-space", 1400, 891),
+               ("building", "Commerces & cabinets", "Boutiques, vitrines, cabinets et lieux recevant du public.", "commerces", 1400, 933),
                ("factory", "Sites industriels", "Ateliers, entrepôts, zones de production et de stockage.", "industriel", 1400, 788),
-               ("spray", "Chantiers", "Nettoyage de fin de chantier et remise en état avant livraison.", "travaux", 1200, 1800)]
+               ("spray", "Chantiers", "Nettoyage de fin de chantier et remise en état avant livraison.", "chantier", 1100, 1649)]
     sec = "".join(
         f'<a class="sector reveal" style="--d:{n * 0.08:.2f}s" href="devis.html?service={"bureaux" if n < 2 else ("industriel" if n == 2 else "travaux")}">{img(im, "", w, h)}<div class="badge-ico gold">{I[i]}</div><h3>{t}</h3><p>{d}</p></a>'
         for n, (i, t, d, im, w, h) in enumerate(sectors))

@@ -29,7 +29,8 @@ python3 -m http.server 8000
 
 ## Photos
 `assets/img/photos/` : photos Unsplash (licence Unsplash, usage commercial autorisé, sans attribution obligatoire).
-IDs : MnN0VKOPNNs, m0B-uK0GNAM, AgK_XAqSbfk, ilbLEHMhxMA, _E57drbmb20, 6I0di73uRdw, K9DZz7B8sCU, AQl-J19ocWE, LdzsHY_6In4, Pk9dZzdNdz8, PBnyuJYIc8I
+IDs : MnN0VKOPNNs, m0B-uK0GNAM, AgK_XAqSbfk, _E57drbmb20, LdzsHY_6In4, Pk9dZzdNdz8, PBnyuJYIc8I (décors) ;
+2NcTLdFHpH8, 68E-dFpOF0g, BuDD1HGco-4, CVcIMnH_7so, UqNEbyRQ660, 5TXz228u4eo, PkFdlMAl85Q, QhPvnuMvtEE, 0FTI9ceTUOc (services)
 (page : `https://unsplash.com/photos/<ID>`).
 `assets/img/equipe-kayelis*.jpg` : extraits du flyer de l'entreprise.
 
