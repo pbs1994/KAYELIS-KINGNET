@@ -1,0 +1,12 @@
+{
+  "name": "kayelis-crown",
+  "private": true,
+  "description": "Couronne 3D de la page d'accueil (three.js) — compile tools/crown/crown.src.js vers assets/js/crown.js",
+  "scripts": {
+    "build": "esbuild crown.src.js --bundle --minify --format=esm --target=es2019 --legal-comments=none --outfile=../../assets/js/crown.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "0.170.0"
+  }
+}

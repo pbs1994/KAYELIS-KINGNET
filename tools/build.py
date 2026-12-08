@@ -45,14 +45,16 @@ I = {
 }
 
 LOGO = '''<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-  <defs><linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".45" stop-color="#e0b24c"/><stop offset=".7" stop-color="#b8862a"/><stop offset="1" stop-color="#f4d77e"/></linearGradient></defs>
+  <defs><linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a6"/><stop offset=".45" stop-color="#ffc414"/><stop offset=".7" stop-color="#e69e00"/><stop offset="1" stop-color="#ffdd3c"/></linearGradient></defs>
   <circle cx="32" cy="32" r="30" fill="#0b1d5c" stroke="url(#lg-gold)" stroke-width="2"/>
   <path d="M15 42 12.5 22l10 8.5L32 15l9.5 15.5 10-8.5L49 42z" fill="url(#lg-gold)"/>
   <rect x="15" y="44.5" width="34" height="4.5" rx="1.5" fill="url(#lg-gold)"/>
-  <circle cx="12.5" cy="21" r="2.6" fill="#f4d77e"/><circle cx="32" cy="13.5" r="2.8" fill="#f4d77e"/><circle cx="51.5" cy="21" r="2.6" fill="#f4d77e"/>
+  <circle cx="12.5" cy="21" r="2.6" fill="#ffdd3c"/><circle cx="32" cy="13.5" r="2.8" fill="#ffdd3c"/><circle cx="51.5" cy="21" r="2.6" fill="#ffdd3c"/>
   <path d="M32 27.5l2.8 4.5-2.8 4.5-2.8-4.5z" fill="#0b1d5c"/>
 </svg>'''
 
+CROWN_SEAL = LOGO.replace('class="brand-mark"', 'class="seal-mark"').replace('lg-gold', 'lg-gold3')
+CROWN_SPIN = LOGO.replace('class="brand-mark"', 'class="spin-mark"').replace('lg-gold', 'lg-gold4')
 CROWN_BIG = LOGO.replace('class="brand-mark"', 'class="crown-big"').replace('lg-gold', 'lg-gold2')
 
 # key, icon, title, audience, short, long, bullets, image
@@ -144,6 +146,11 @@ def head(title, desc, page):
 <script>document.documentElement.classList.add('js')</script>
 {ld}</head>
 <body class="page-{page[:-5]}">
+<div class="doors" aria-hidden="true">
+  <div class="leaf leaf-l"><span class="panel"></span><span class="panel"></span><span class="knob"></span></div>
+  <div class="leaf leaf-r"><span class="panel"></span><span class="panel"></span><span class="knob"></span></div>
+  <div class="door-seal">{CROWN_SEAL}</div>
+</div>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
@@ -164,7 +171,8 @@ def head(title, desc, page):
 '''
 
 
-def foot():
+def foot(page=''):
+    CROWN_JS = '\n<script type="module" src="assets/js/crown.js" async></script>' if page == 'index' else ''
     svc = "".join(f'<li><a href="services.html#{s[0]}">{s[2]}</a></li>' for s in SERVICES)
     pages = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     return f'''
@@ -205,7 +213,7 @@ def foot():
   <a href="tel:{TEL1}">{I["phone"]} Appeler</a>
   <a href="devis.html">{I["doc"]} Devis gratuit</a>
 </nav>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js" defer></script>{CROWN_JS}
 </body>
 </html>
 '''
@@ -293,7 +301,12 @@ def index():
                 "index.html") + f'''
 <section class="hero on-dark">
   <div class="hero-slides">{slides_html}</div>
-  <div class="container">
+  <div class="container hero-grid">
+    <div class="crown-stage" aria-hidden="true">
+      <div class="crown-glow"></div>
+      <div class="crown3d" data-crown><div class="crown-fallback">{CROWN_SPIN}</div></div>
+      <div class="crown-floor"></div>
+    </div>
     <div class="hero-content">
       <p class="eyebrow fade-up">{I["crown"]} Propreté • Confiance • Excellence</p>
       <h1><span class="line"><span>Un espace propre,</span></span><span class="line"><span class="gold-text i">c’est un esprit serein.</span></span></h1>
@@ -438,7 +451,7 @@ def index():
   </div>
 </section>
 {cta()}
-''' + foot()
+''' + foot('index')
 
 
 def services():

@@ -384,4 +384,28 @@
       }
     });
   });
+  /* ---------- Transition « porte » entre les pages ---------- */
+  var doors = $('.doors');
+  if (doors && !reduce) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; // ancre sur la même page
+      e.preventDefault();
+      if (nav && nav.classList.contains('open')) setNav(false);
+      doors.classList.add('closing');
+      setTimeout(function () { location.href = url.href; }, 720);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return; // retour arrière : on rouvre les portes
+      var parts = [doors].concat($$('.leaf, .door-seal', doors));
+      doors.classList.remove('closing');
+      parts.forEach(function (el) { el.style.animation = 'none'; });
+      void doors.offsetWidth;
+      parts.forEach(function (el) { el.style.animation = ''; });
+    });
+  }
 })();

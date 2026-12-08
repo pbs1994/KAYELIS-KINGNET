@@ -18,6 +18,10 @@ python3 tools/build.py
 ```
 Les fichiers HTML générés sont commités : aucun build n'est nécessaire pour héberger le site.
 
+## Couronne 3D et transitions
+- La couronne en or et cristaux de l'accueil est rendue en WebGL (three.js) : source `tools/crown/crown.src.js`, fichier compilé `assets/js/crown.js`. Pour la recompiler : `cd tools/crown && npm install && npm run build`. Sans WebGL, une couronne SVG qui tourne s'affiche à la place.
+- La transition « porte » entre les pages est en CSS (`.doors` dans `style.css`) et `main.js`. Elle est désactivée si le visiteur a demandé de réduire les animations.
+
 ## Formulaires
 Site statique : l'envoi ouvre la messagerie du visiteur avec un e-mail prérempli vers kayelisknet@gmail.com.
 Pour un envoi direct, brancher un service de formulaire ou une petite API.
