@@ -277,6 +277,45 @@ def marquee():
     return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{chunk}{chunk}</div></div>'
 
 
+# ======================= Prise de rendez-vous (Cal.com) =======================
+CAL_LINK = "kayelis-kingnet/20min"
+# Valeurs exactes des réponses de la question « service » dans Cal.com (avec leur code couleur)
+CAL_SERVICES = [
+    ("menage", "🟦 Ménage à domicile et en entreprise", "#2f6fe4"),
+    ("industriel", "🟫 Nettoyage industriel", "#8b5a2b"),
+    ("vitres", "🟨 Nettoyage de vitres", "#f2c21b"),
+    ("bureaux", "🟪 Bureaux & locaux professionnels", "#8e44ad"),
+    ("travaux", "🟧 Remise en état après travaux", "#f08a1c"),
+    ("logements", "🟩 Appartements & maisons", "#2e9e5b"),
+]
+
+
+def booking(title="Réservez votre <span class='gold-text i'>créneau</span>",
+            lead="Choisissez un créneau de 20 minutes et le type d’intervention : nous vous rappelons à l’heure convenue pour faire le point sur votre besoin."):
+    legend = "".join(
+        f'<li><span class="dot" style="--c:{c}"></span>{v.split(" ", 1)[1]}</li>' for _, v, c in CAL_SERVICES)
+    values = json.dumps({k: v for k, v, _ in CAL_SERVICES}, ensure_ascii=False).replace("'", "&#39;")
+    return f'''
+<section class="section bg-navy on-dark grain booking" id="rendez-vous">
+  <div class="container">
+    <div class="head center">
+      <p class="eyebrow reveal">{I["calendar"]} Prendre rendez-vous</p>
+      <h2 class="reveal">{title}</h2>
+      <p class="reveal" style="--d:.1s">{lead}</p>
+    </div>
+    <ul class="cal-legend reveal" aria-label="Code couleur des interventions">{legend}</ul>
+    <div class="cal-card">
+      <div class="cal-embed" id="cal-inline" data-cal="{CAL_LINK}" data-cal-services='{values}'>
+        <div class="cal-loading"><span class="spinner" aria-hidden="true"></span>Chargement du calendrier…
+          <a href="https://cal.com/{CAL_LINK}" target="_blank" rel="noopener">Ouvrir le calendrier dans un nouvel onglet</a></div>
+      </div>
+    </div>
+    <p class="cal-note reveal">{I["clock"]} Rendez-vous de 20 minutes · confirmation immédiate par e-mail ·
+      <a href="https://cal.com/{CAL_LINK}" target="_blank" rel="noopener">ouvrir dans un nouvel onglet</a></p>
+  </div>
+</section>'''
+
+
 # ======================= Pages =======================
 def index():
     slides = [("hero-verre", "Façade vitrée d'immeubles de bureaux reflétant le ciel"),
@@ -458,6 +497,7 @@ def index():
     </div>
   </div>
 </section>
+{booking()}
 {cta()}
 ''' + foot('index')
 
@@ -729,6 +769,7 @@ def devis():
     </aside>
   </div>
 </section>
+{booking("Préférez un <span class='gold-text i'>échange rapide&nbsp;?</span>", "Réservez un rendez-vous de 20 minutes : choisissez votre type d’intervention, nous vous rappelons au créneau choisi pour préparer votre devis.")}
 ''' + foot()
 
 
@@ -803,6 +844,8 @@ def contact():
     </aside>
   </div>
 </section>
+
+{booking()}
 
 <section class="section" id="faq">
   <div class="container">

@@ -440,6 +440,53 @@
   document.addEventListener('click', function (e) { if (sheet && !sheet.hidden && !sheet.contains(e.target)) setSheet(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false); });
 
+  /* ---------- Calendrier Cal.com (chargé à l'approche de la section) ---------- */
+  var calBox = $('[data-cal]');
+  if (calBox) {
+    var calStarted = false;
+    var startCal = function () {
+      if (calStarted) return;
+      calStarted = true;
+      (function (C, A, L) {
+        var p = function (a, ar) { a.q.push(ar); };
+        var d = C.document;
+        C.Cal = C.Cal || function () {
+          var cal = C.Cal, ar = arguments;
+          if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+          if (ar[0] === L) {
+            var api = function () { p(api, arguments); };
+            var namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
+            else p(cal, ar);
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+      var config = { layout: 'month_view', theme: 'light' };
+      // Service présélectionné (?service=vitres) : la réponse est préremplie dans Cal.com
+      try {
+        var map = JSON.parse(calBox.getAttribute('data-cal-services') || '{}');
+        var key = new URLSearchParams(window.location.search).get('service');
+        if (key && map[key]) config.service = map[key];
+      } catch (err) { /* sans présélection */ }
+      Cal('init', 'kkn', { origin: 'https://cal.com' });
+      Cal.ns.kkn('inline', { elementOrSelector: '#' + calBox.id, calLink: calBox.getAttribute('data-cal'), config: config });
+      Cal.ns.kkn('ui', {
+        theme: 'light', hideEventTypeDetails: false, layout: 'month_view',
+        cssVarsPerTheme: { light: { 'cal-brand': '#0b1d5c', 'cal-brand-emphasis': '#071340', 'cal-brand-text': '#ffffff' } }
+      });
+      Cal.ns.kkn('on', { action: 'linkReady', callback: function () { var l = $('.cal-loading', calBox); if (l) l.remove(); } });
+    };
+    if ('IntersectionObserver' in window) {
+      var calIo = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { calIo.disconnect(); startCal(); }
+      }, { rootMargin: '600px 0px' });
+      calIo.observe(calBox);
+    } else startCal();
+  }
+
   /* ---------- Transition « porte » entre les pages ---------- */
   var doors = $('.doors');
   if (doors && !reduce) {

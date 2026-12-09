@@ -22,6 +22,12 @@ Les fichiers HTML générés sont commités : aucun build n'est nécessaire pour
 - La couronne en or et cristaux de l'accueil est rendue en WebGL (three.js) : source `tools/crown/crown.src.js`, fichier compilé `assets/js/crown.js`. Pour la recompiler : `cd tools/crown && npm install && npm run build`. Sans WebGL, une couronne SVG qui tourne s'affiche à la place.
 - La transition « porte » entre les pages est en CSS (`.doors` dans `style.css`) et `main.js`. Elle est désactivée si le visiteur a demandé de réduire les animations.
 
+## Prise de rendez-vous (Cal.com)
+Calendrier intégré sur l'accueil, la page Devis et la page Contact (section `#rendez-vous`), lien `kayelis-kingnet/20min`.
+- Lien et options : `CAL_LINK` et `CAL_SERVICES` dans `tools/build.py`. Les libellés doivent être identiques aux réponses de la question « service » dans Cal.com, carré de couleur compris.
+- `devis.html?service=vitres` présélectionne la prestation dans le calendrier.
+- Le script Cal.com n'est chargé qu'à l'approche de la section.
+
 ## Formulaires
 Les formulaires « Devis » et « Contact » sont envoyés par [Web3Forms](https://web3forms.com) (offre gratuite, 250 envois/mois).
 - Clé publique : constante `W3F_KEY` dans `tools/build.py`. L'adresse qui reçoit les e-mails se règle dans le tableau de bord Web3Forms (Settings).
