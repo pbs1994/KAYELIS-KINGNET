@@ -4,6 +4,8 @@ Site statique (HTML/CSS/JS, sans dépendance) de l'entreprise de nettoyage Kayel
 Palette du flyer : bleu nuit / bleu roi + or. Polices : Playfair Display + Manrope.
 
 ## Pages
+Pages légales : `mentions-legales.html` et `confidentialite.html`. Identité de l'entreprise : constante `LEGAL` dans `tools/build.py`, d'après l'avis de situation SIRENE du 02/12/2026.
+
 - `index.html` — Accueil (diaporama plein écran, services interactifs, particuliers/professionnels, étapes, engagements)
 - `services.html` — Les 6 services, sommaire collant avec suivi du défilement
 - `professionnels.html` — Offre entreprises
@@ -47,6 +49,7 @@ IDs : MnN0VKOPNNs, m0B-uK0GNAM, AgK_XAqSbfk, _E57drbmb20, LdzsHY_6In4, Pk9dZzdNd
 `assets/img/equipe-kayelis*.jpg` : extraits du flyer de l'entreprise.
 
 ## À compléter avant mise en ligne
-- Page mentions légales (raison sociale, SIRET, adresse, hébergeur) — obligatoire en France
+- Mentions légales : renseigner l'hébergeur (constante `HEBERGEUR` dans `tools/build.py`) — le build affiche un avertissement tant qu'il est vide
+- Mentions légales : médiateur de la consommation (obligatoire pour les clients particuliers) et mention TVA (ex. « TVA non applicable, art. 293 B du CGI » en franchise) à confirmer
 - Zone d'intervention (ville / département)
 - Nom de domaine (canonical, sitemap)

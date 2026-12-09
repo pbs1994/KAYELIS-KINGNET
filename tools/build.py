@@ -16,6 +16,21 @@ EMAIL = "kayelisknet@gmail.com"
 W3F_KEY = "b40d099d-faf8-4975-8664-4525f90e062d"
 P = "assets/img/photos/"
 
+# Identité légale — avis de situation au répertoire SIRENE (Insee) du 02/12/2026
+LEGAL = {
+    "exploitant": "Jeannine Françoise Régine Thomaseau",
+    "forme": "Entrepreneur individuel (EI)",
+    "nom_commercial": "KAYELIS' KINGNET",
+    "adresse": "40 rue Alexandre Dumas, 75011 Paris",
+    "siren": "132 836 826",
+    "siret": "132 836 826 00017",
+    "ape": "81.22Z — Autres activités de nettoyage des bâtiments et nettoyage industriel",
+    "debut": "9 novembre 2026",
+}
+# Hébergeur du site : À COMPLÉTER à la mise en ligne (nom, adresse, téléphone ou site web)
+HEBERGEUR = ""
+LEGAL_DATE = "9 décembre 2026"
+
 
 def ic(paths, cls=""):
     c = f' class="{cls}"' if cls else ""
@@ -204,7 +219,7 @@ def foot(page=''):
     </div>
     <div class="footer-word" aria-hidden="true">Kayeli’s King Net</div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Kayeli’s King Net. Tous droits réservés.</span>
+      <span>© <span data-year>2026</span> Kayeli’s King Net. Tous droits réservés. · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></span>
       <span style="font-family:var(--serif);font-style:italic;color:var(--gold-300)">Propreté • Confiance • Excellence</span>
     </div>
   </div>
@@ -744,7 +759,7 @@ def devis():
             <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input id="tel" name="tel" type="tel" data-label="Téléphone" autocomplete="tel" required pattern="[\\d\\s+.\\-\\(\\)]{{8,}}"><p class="err">Indiquez un numéro valide.</p></div>
             <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" data-label="E-mail" autocomplete="email"><p class="err">Adresse e-mail invalide.</p></div>
             <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-            <div class="full consent"><input id="rgpd" type="checkbox" required><label for="rgpd">J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande de devis.</label></div>
+            <div class="full consent"><input id="rgpd" type="checkbox" required><label for="rgpd">J’accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande de devis. <a href="confidentialite.html">En savoir plus</a></label></div>
           </div>
           <div class="form-nav"><button class="btn btn-line" type="button" data-prev>Retour</button><button class="btn btn-gold magnetic" type="submit">{I["doc"]} Envoyer ma demande</button></div>
           <p class="form-note">En cliquant sur « Envoyer », votre messagerie s’ouvre avec votre demande préremplie.</p>
@@ -829,7 +844,7 @@ def contact():
           <div class="field full"><label for="c-email">E-mail <span class="req">*</span></label><input id="c-email" name="email" type="email" data-label="E-mail" autocomplete="email" required><p class="err">Indiquez une adresse e-mail valide.</p></div>
           <div class="field full"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" data-label="Message" required></textarea><p class="err">Écrivez votre message.</p></div>
           <div class="hp" aria-hidden="true"><label for="c-website">Ne pas remplir</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="full consent"><input id="c-rgpd" type="checkbox" required><label for="c-rgpd">J’accepte que mes informations soient utilisées pour répondre à ma demande.</label></div>
+          <div class="full consent"><input id="c-rgpd" type="checkbox" required><label for="c-rgpd">J’accepte que mes informations soient utilisées pour répondre à ma demande. <a href="confidentialite.html">En savoir plus</a></label></div>
           <div class="full"><button class="btn btn-gold magnetic" type="submit">{I["mail"]} Envoyer le message</button></div>
         </div>
         <div class="form-status" role="status" aria-live="polite"></div>
@@ -857,11 +872,122 @@ def contact():
 ''' + foot()
 
 
+
+def legal_page(fname, crumb, eyebrow, h1, lead, body, title, desc):
+    return head(title, desc, fname) + page_hero(crumb, eyebrow, h1, lead, "tour", "") + f'''
+<section class="section bg-white">
+  <div class="container legal">
+{body}
+    <p class="legal-date">Dernière mise à jour : {LEGAL_DATE}</p>
+  </div>
+</section>
+''' + foot()
+
+
+def mentions():
+    L = LEGAL
+    host = HEBERGEUR or '<mark class="todo">À compléter : nom, adresse et contact de l’hébergeur du site.</mark>'
+    body = f'''
+    <h2>Éditeur du site</h2>
+    <p>Le site Kayeli’s King Net est édité par&nbsp;:</p>
+    <ul class="legal-id">
+      <li><strong>Exploitant</strong> <span>{L["exploitant"]}, {L["forme"]}</span></li>
+      <li><strong>Nom commercial</strong> <span>Kayeli’s King Net ({L["nom_commercial"]})</span></li>
+      <li><strong>Adresse</strong> <span>{L["adresse"]}</span></li>
+      <li><strong>SIREN</strong> <span>{L["siren"]}</span></li>
+      <li><strong>SIRET</strong> <span>{L["siret"]}</span></li>
+      <li><strong>Code APE</strong> <span>{L["ape"]}</span></li>
+      <li><strong>Téléphone</strong> <span><a href="tel:{TEL1}">{TEL1H}</a> · <a href="tel:{TEL2}">{TEL2H}</a></span></li>
+      <li><strong>E-mail</strong> <span><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
+    </ul>
+    <p><strong>Responsable de la publication&nbsp;:</strong> {L["exploitant"]}.</p>
+
+    <h2>Hébergement</h2>
+    <p>{host}</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, le logo, la charte graphique et la mise en page de ce site sont la propriété de Kayeli’s King Net. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+    <p>Les photographies d’illustration proviennent de la banque d’images <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> et sont utilisées conformément à sa licence. La photographie de l’intervenante en tenue Kayeli’s King Net appartient à l’entreprise.</p>
+
+    <h2>Responsabilité</h2>
+    <p>Les informations publiées sur ce site sont fournies à titre indicatif et peuvent évoluer. Les prestations, leurs conditions et leurs tarifs sont précisés dans le devis remis à chaque client. Kayeli’s King Net ne saurait être tenue responsable du contenu des sites tiers vers lesquels ce site renvoie.</p>
+
+    <h2>Données personnelles</h2>
+    <p>Le traitement des informations transmises via les formulaires et la prise de rendez-vous est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    <h2>Droit applicable</h2>
+    <p>Les présentes mentions légales sont soumises au droit français.</p>'''
+    return legal_page("mentions-legales.html", "Mentions légales", "Informations légales", "Mentions légales",
+                      "Les informations relatives à l’éditeur et à l’hébergement du site Kayeli’s King Net.", body,
+                      "Mentions légales — Kayeli's King Net",
+                      "Mentions légales du site Kayeli's King Net : éditeur, SIRET, hébergement, propriété intellectuelle.")
+
+
+def confidentialite():
+    L = LEGAL
+    body = f'''
+    <p class="legal-intro">Kayeli’s King Net attache une grande importance à la protection de vos données personnelles. Cette page explique quelles informations nous recueillons, pourquoi, combien de temps nous les conservons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.</p>
+
+    <h2>Responsable du traitement</h2>
+    <p>{L["exploitant"]}, {L["forme"]}, exerçant sous le nom commercial Kayeli’s King Net — {L["adresse"]} — SIRET {L["siret"]}. Contact&nbsp;: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+
+    <h2>Les données que nous recueillons</h2>
+    <ul>
+      <li><strong>Demande de devis</strong>&nbsp;: prestations souhaitées, type de client, lieu d’intervention, surface, fréquence, date souhaitée, description du besoin, nom, société, téléphone et, si vous le donnez, e-mail.</li>
+      <li><strong>Formulaire de contact</strong>&nbsp;: nom, e-mail, téléphone (facultatif) et message.</li>
+      <li><strong>Prise de rendez-vous</strong>&nbsp;: nom, e-mail, téléphone, type d’intervention, mode d’échange et notes éventuelles, ainsi que le créneau choisi.</li>
+      <li><strong>Échanges directs</strong>&nbsp;: les informations que vous nous communiquez par téléphone ou par e-mail.</li>
+    </ul>
+    <p>Nous ne recueillons que les informations utiles pour vous répondre. Les champs marqués d’un astérisque sont nécessaires au traitement de votre demande.</p>
+
+    <h2>Pourquoi nous les utilisons</h2>
+    <ul>
+      <li>Répondre à vos demandes, établir et suivre vos devis, organiser nos interventions — <em>base légale&nbsp;: mesures précontractuelles et exécution du contrat (art. 6.1.b du RGPD)</em>.</li>
+      <li>Gérer les rendez-vous que vous réservez en ligne — <em>même base légale</em>.</li>
+      <li>Protéger le site contre les envois automatisés (spam) — <em>base légale&nbsp;: intérêt légitime (art. 6.1.f du RGPD)</em>.</li>
+      <li>Respecter nos obligations comptables et fiscales pour les clients — <em>base légale&nbsp;: obligation légale (art. 6.1.c du RGPD)</em>.</li>
+    </ul>
+    <p>Vos données ne sont ni vendues, ni louées, ni utilisées pour de la publicité ciblée.</p>
+
+    <h2>Qui y a accès</h2>
+    <p>Vos données sont destinées uniquement à Kayeli’s King Net. Pour fonctionner, le site fait appel aux prestataires suivants, qui traitent les données pour notre compte&nbsp;:</p>
+    <ul>
+      <li><strong>Web3Forms</strong> — transmission par e-mail des formulaires de devis et de contact&nbsp;;</li>
+      <li><strong>Cal.com</strong> — calendrier de prise de rendez-vous en ligne&nbsp;;</li>
+      <li><strong>Google</strong> — messagerie (Gmail), agenda et polices de caractères (Google Fonts)&nbsp;;</li>
+      <li>l’hébergeur du site, indiqué dans les <a href="mentions-legales.html">mentions légales</a>.</li>
+    </ul>
+    <p>Certains de ces prestataires peuvent traiter des données en dehors de l’Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD (décision d’adéquation de la Commission européenne ou clauses contractuelles types).</p>
+
+    <h2>Combien de temps nous les conservons</h2>
+    <ul>
+      <li><strong>Demandes sans suite</strong> (devis, contact, rendez-vous)&nbsp;: 3 ans à compter de notre dernier échange.</li>
+      <li><strong>Clients</strong>&nbsp;: pendant toute la relation commerciale, puis 3 ans&nbsp;; les pièces comptables (devis acceptés, factures) sont conservées 10 ans, comme l’exige la loi.</li>
+    </ul>
+
+    <h2>Cookies</h2>
+    <p>Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Le calendrier de réservation fourni par Cal.com peut utiliser des cookies ou le stockage de votre navigateur strictement nécessaires à son fonctionnement. Le chargement des polices Google Fonts transmet votre adresse IP à Google.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données, ainsi que du droit de définir des directives sur leur sort après votre décès. Pour les exercer, écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a> ou par courrier au {L["adresse"]}. Nous vous répondons dans un délai d’un mois.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL&nbsp;: <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
+
+    <h2>Sécurité</h2>
+    <p>Nous prenons des mesures raisonnables pour protéger vos données&nbsp;: accès limité aux seules personnes qui en ont besoin, comptes protégés par mot de passe et prestataires reconnus.</p>'''
+    return legal_page("confidentialite.html", "Politique de confidentialité", "Vos données", "Politique de <span class='gold-text i'>confidentialité</span>",
+                      "Comment Kayeli’s King Net recueille, utilise et protège vos données personnelles.", body,
+                      "Politique de confidentialité — Kayeli's King Net",
+                      "Politique de confidentialité de Kayeli's King Net : données recueillies, finalités, durées de conservation, vos droits.")
+
+
 PAGES = {"index.html": index, "services.html": services, "professionnels.html": pro,
-         "a-propos.html": about, "devis.html": devis, "contact.html": contact}
+         "a-propos.html": about, "devis.html": devis, "contact.html": contact,
+         "mentions-legales.html": mentions, "confidentialite.html": confidentialite}
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(fn())
     print("OK :", ", ".join(PAGES))
+    if not HEBERGEUR:
+        print("ATTENTION : hébergeur non renseigné (HEBERGEUR dans tools/build.py) — mentions légales incomplètes")

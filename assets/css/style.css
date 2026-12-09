@@ -567,6 +567,25 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .section:not(.on-dark) .gold-text { background-image: linear-gradient(120deg, #8e5f22 0%, #b9832f 30%, #9c6b2c 55%, #c9963a 80%, #8e5f22 100%); }
 .intro .big em { color: #a8752f; }
 
+/* ---------- Pages légales ---------- */
+.legal { max-width: 50rem; }
+.legal h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.6rem 0 .9rem; }
+.legal h2:first-child { margin-top: 0; }
+.legal p, .legal li { color: #39425f; line-height: 1.75; }
+.legal ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.legal li + li { margin-top: .45rem; }
+.legal a { color: var(--navy-900); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.legal-intro { font-size: 1.15rem; }
+.legal-id { list-style: none; padding: 0 !important; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.legal-id li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .85rem 1.2rem; margin: 0 !important; }
+.legal-id li:nth-child(odd) { background: var(--cream); }
+.legal-id strong { color: var(--navy-900); }
+.legal-date { margin-top: 3rem; font-size: .9rem; color: var(--muted) !important; }
+.todo { background: #fff1c2; color: #6b4718; padding: .2rem .5rem; border-radius: 6px; font-weight: 700; }
+.consent a { color: inherit; text-decoration: underline; }
+.footer-bottom a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .legal-id li { grid-template-columns: 1fr; gap: .2rem; } }
+
 /* ---------- Prise de rendez-vous (Cal.com) ---------- */
 .booking .head p { color: #c8d1f0; }
 .cal-legend { list-style: none; padding: 0; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 60rem; }
