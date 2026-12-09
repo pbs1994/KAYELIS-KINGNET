@@ -378,12 +378,27 @@
       var status = $('.form-status', form);
       if (status) {
         status.innerHTML = "Votre messagerie s'ouvre avec votre demande préremplie : il ne vous reste qu'à l'envoyer. " +
-          'Rien ne s\'ouvre ? Appelez-nous au <a href="tel:+33752502490">07 52 50 24 90</a> ou écrivez à ' +
+          'Rien ne s\'ouvre ? Appelez-nous au <a href="tel:+33752502490">07 52 50 24 90</a> ou au <a href="tel:+33746368935">07 46 36 89 35</a>, ou écrivez à ' +
           '<a href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a>.';
         status.classList.add('show');
       }
     });
   });
+  /* ---------- Choix du numéro à appeler ---------- */
+  var sheet = $('#call-sheet');
+  var callBtns = $$('[data-call]');
+  function setSheet(open, btn) {
+    if (!sheet) return;
+    sheet.hidden = !open;
+    callBtns.forEach(function (b) { b.setAttribute('aria-expanded', open && b === btn ? 'true' : 'false'); });
+    if (open) { var f = $('a', sheet); if (f) f.focus(); }
+  }
+  callBtns.forEach(function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); setSheet(sheet.hidden, b); });
+  });
+  document.addEventListener('click', function (e) { if (sheet && !sheet.hidden && !sheet.contains(e.target)) setSheet(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false); });
+
   /* ---------- Transition « porte » entre les pages ---------- */
   var doors = $('.doors');
   if (doors && !reduce) {

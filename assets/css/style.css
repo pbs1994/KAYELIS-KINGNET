@@ -542,6 +542,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top svg { width: 20px; height: 20px; transform: rotate(-90deg); }
 .mobile-cta { display: none; }
+.call-sheet { position: fixed; right: 1.4rem; bottom: 6.2rem; z-index: 170; min-width: 250px; padding: 1rem; border-radius: 20px; background: var(--navy-990); border: 1px solid var(--gold); box-shadow: 0 24px 50px -20px rgba(0,0,0,.7), 0 0 0 4px rgba(255,196,20,.12); animation: sheetIn .35s var(--ease); }
+.call-sheet[hidden] { display: none; }
+.call-sheet p { margin: 0 0 .6rem; font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-300); }
+.call-sheet a { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; font-weight: 800; font-size: 1.1rem; color: var(--navy-990); background: var(--gold-grad-soft); }
+.call-sheet a + a { margin-top: .5rem; }
+.call-sheet svg { width: 20px; height: 20px; }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 
 /* ---------- Reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
@@ -693,7 +700,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   .faq-panel p { padding-right: 0; }
   .frame-gold::before { inset: -10px 10px 10px -10px; }
   .mobile-cta { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0 0; z-index: 160; background: var(--navy-990); border-top: 1px solid var(--gold); }
-  .mobile-cta a { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; font-weight: 800; color: #fff; }
+  .mobile-cta a, .mobile-cta button { border: 0; font: inherit; cursor: pointer; background: none; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: 1rem; font-weight: 800; color: #fff; }
   .mobile-cta a + a { background: var(--gold-grad-soft); color: var(--navy-950); }
   .mobile-cta svg { width: 19px; height: 19px; }
+  .call-sheet { left: 1rem; right: 1rem; bottom: calc(62px + .8rem); }
 }

@@ -207,10 +207,15 @@ def foot(page=''):
     </div>
   </div>
 </footer>
-<a class="fab-call" href="tel:{TEL1}" aria-label="Appeler le {TEL1H}">{I["phone"]}</a>
+<button class="fab-call" type="button" data-call aria-controls="call-sheet" aria-expanded="false" aria-label="Appeler Kayeli’s King Net">{I["phone"]}</button>
+<div class="call-sheet" id="call-sheet" hidden>
+  <p>Appelez-nous</p>
+  <a href="tel:{TEL1}">{I["phone"]} {TEL1H}</a>
+  <a href="tel:{TEL2}">{I["phone"]} {TEL2H}</a>
+</div>
 <button class="to-top" type="button" aria-label="Revenir en haut de la page">{I["arrow"]}</button>
 <nav class="mobile-cta" aria-label="Contact rapide">
-  <a href="tel:{TEL1}">{I["phone"]} Appeler</a>
+  <button type="button" data-call aria-controls="call-sheet" aria-expanded="false">{I["phone"]} Appeler</button>
   <a href="devis.html">{I["doc"]} Devis gratuit</a>
 </nav>
 <script src="assets/js/main.js" defer></script>{CROWN_JS}
@@ -317,6 +322,7 @@ def index():
       <div class="hero-actions fade-up d3">
         <a class="btn btn-gold magnetic" href="devis.html">{I["doc"]} Demander un devis gratuit</a>
         <a class="btn btn-ghost" href="tel:{TEL1}">{I["phone"]} {TEL1H}</a>
+        <a class="btn btn-ghost" href="tel:{TEL2}">{I["phone"]} {TEL2H}</a>
       </div>
     </div>
     <div class="hero-bottom fade-up d4">
@@ -522,7 +528,7 @@ def pro():
                 "professionnels.html") + page_hero(
         "Professionnels", "Entreprises & collectivités", "Des locaux impeccables, <span class='gold-text i'>une image professionnelle</span>",
         "Confiez l’entretien de vos espaces de travail à une équipe sérieuse et réactive, pour vous concentrer sur votre activité.",
-        "hero-bureau", "", f'<div class="hero-actions fade-up d4"><a class="btn btn-gold magnetic" href="devis.html?service=bureaux">{I["doc"]} Devis entreprise gratuit</a><a class="btn btn-ghost" href="tel:{TEL1}">{I["phone"]} {TEL1H}</a></div>') + f'''
+        "hero-bureau", "", f'<div class="hero-actions fade-up d4"><a class="btn btn-gold magnetic" href="devis.html?service=bureaux">{I["doc"]} Devis entreprise gratuit</a><a class="btn btn-ghost" href="tel:{TEL1}">{I["phone"]} {TEL1H}</a><a class="btn btn-ghost" href="tel:{TEL2}">{I["phone"]} {TEL2H}</a></div>') + f'''
 <section class="section">
   <div class="container">
     <div class="head">
