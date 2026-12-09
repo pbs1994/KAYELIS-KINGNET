@@ -48,8 +48,8 @@ IDs : MnN0VKOPNNs, m0B-uK0GNAM, AgK_XAqSbfk, _E57drbmb20, LdzsHY_6In4, Pk9dZzdNd
 (page : `https://unsplash.com/photos/<ID>`).
 `assets/img/equipe-kayelis*.jpg` : extraits du flyer de l'entreprise.
 
+## Domaine et hébergement
+Domaine : https://kayelis-kingnet.com (constante `SITE`), hébergement OVH. `sitemap.xml` et `robots.txt` sont générés par `tools/build.py`.
+
 ## À compléter avant mise en ligne
-- Mentions légales : renseigner l'hébergeur (constante `HEBERGEUR` dans `tools/build.py`) — le build affiche un avertissement tant qu'il est vide
-- Mentions légales : médiateur de la consommation (obligatoire pour les clients particuliers) et mention TVA (ex. « TVA non applicable, art. 293 B du CGI » en franchise) à confirmer
 - Zone d'intervention (ville / département)
-- Nom de domaine (canonical, sitemap)

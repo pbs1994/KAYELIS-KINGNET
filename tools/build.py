@@ -28,7 +28,8 @@ LEGAL = {
     "debut": "9 novembre 2026",
 }
 # Hébergeur du site : À COMPLÉTER à la mise en ligne (nom, adresse, téléphone ou site web)
-HEBERGEUR = ""
+HEBERGEUR = "OVH SAS — 2 rue Kellermann, 59100 Roubaix, France — <a href=\"https://www.ovhcloud.com\" target=\"_blank\" rel=\"noopener\">www.ovhcloud.com</a>"
+SITE = "https://kayelis-kingnet.com"
 LEGAL_DATE = "9 décembre 2026"
 
 
@@ -137,7 +138,8 @@ def head(title, desc, page):
             "@context": "https://schema.org", "@type": "HousekeepingService",
             "name": "Kayeli's King Net", "slogan": "Propreté • Confiance • Excellence",
             "description": "Entreprise de nettoyage : ménage à domicile et en entreprise, nettoyage industriel, vitres, bureaux et locaux professionnels, remise en état après travaux, appartements et maisons.",
-            "telephone": [TEL1H, TEL2H], "email": EMAIL,
+            "telephone": [TEL1H, TEL2H], "email": EMAIL, "url": SITE + "/",
+            "address": {"@type": "PostalAddress", "streetAddress": "40 rue Alexandre Dumas", "postalCode": "75011", "addressLocality": "Paris", "addressCountry": "FR"},
         }
         ld = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
     nav_links = "".join(
@@ -155,6 +157,8 @@ def head(title, desc, page):
 <meta property="og:site_name" content="Kayeli's King Net">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}/{"" if page == "index.html" else page}">
+<link rel="canonical" href="{SITE}/{"" if page == "index.html" else page}">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -985,6 +989,11 @@ PAGES = {"index.html": index, "services.html": services, "professionnels.html": 
          "mentions-legales.html": mentions, "confidentialite.html": confidentialite}
 
 if __name__ == "__main__":
+    urls = "".join(f"  <url><loc>{SITE}/{'' if n == 'index.html' else n}</loc></url>\n" for n in PAGES)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     for name, fn in PAGES.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(fn())
