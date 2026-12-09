@@ -23,8 +23,10 @@ Les fichiers HTML générés sont commités : aucun build n'est nécessaire pour
 - La transition « porte » entre les pages est en CSS (`.doors` dans `style.css`) et `main.js`. Elle est désactivée si le visiteur a demandé de réduire les animations.
 
 ## Formulaires
-Site statique : l'envoi ouvre la messagerie du visiteur avec un e-mail prérempli vers kayelisknet@gmail.com.
-Pour un envoi direct, brancher un service de formulaire ou une petite API.
+Les formulaires « Devis » et « Contact » sont envoyés par [Web3Forms](https://web3forms.com) (offre gratuite, 250 envois/mois).
+- Clé publique : constante `W3F_KEY` dans `tools/build.py`. L'adresse qui reçoit les e-mails se règle dans le tableau de bord Web3Forms (Settings).
+- Champ piège rempli : la demande arrive quand même, avec « [A VERIFIER] » dans l'objet. Aucune demande n'est bloquée.
+- Si l'envoi échoue, la messagerie du visiteur s'ouvre avec un e-mail prérempli vers kayelisknet@gmail.com, et les deux numéros s'affichent.
 
 ## Aperçu local
 ```

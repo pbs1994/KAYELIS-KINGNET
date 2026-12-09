@@ -360,28 +360,69 @@
     $$('input[name="services"]').forEach(function (i) { if (i.value === pre) i.checked = true; });
   }
 
-  // Submit: opens a pre-filled e-mail (static site, nothing sent to a third party)
+  // Envoi : Web3Forms (e-mail direct) ; en cas d'échec, ouverture de la messagerie (mailto)
+  var FALLBACK_HELP = 'Rien ne s\'ouvre ? Appelez-nous au <a href="tel:+33752502490">07 52 50 24 90</a> ou au ' +
+    '<a href="tel:+33746368935">07 46 36 89 35</a>, ou écrivez à <a href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a>.';
+  function showStatus(form, html, isError) {
+    var status = $('.form-status', form);
+    if (!status) return;
+    status.innerHTML = html;
+    status.classList.toggle('error', !!isError);
+    status.classList.add('show');
+  }
   $$('form[data-mailto]').forEach(function (form) {
+    var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!validate(form)) return;
+      if (sending || !validate(form)) return;
       var subject = form.getAttribute('data-subject') || 'Demande depuis le site';
       var nom = (form.elements.nom && form.elements.nom.value || '').trim();
       if (nom) subject += ' — ' + nom;
       // Champ piège rempli : la demande est signalée, jamais bloquée.
       var trap = form.elements.website;
-      if (trap && trap.value.trim() !== '') subject = '[A VERIFIER] ' + subject;
-      var body = collect(form).map(function (l) { return l[0] + ' : ' + l[1]; }).join('\n') +
+      var flagged = !!(trap && trap.value.trim() !== '');
+      if (flagged) subject = '[A VERIFIER] ' + subject;
+      var lines = collect(form);
+      var body = lines.map(function (l) { return l[0] + ' : ' + l[1]; }).join('\n') +
         "\n\n— Envoyé depuis le site Kayeli's King Net";
-      window.location.href = 'mailto:' + form.getAttribute('data-mailto') +
-        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      var status = $('.form-status', form);
-      if (status) {
-        status.innerHTML = "Votre messagerie s'ouvre avec votre demande préremplie : il ne vous reste qu'à l'envoyer. " +
-          'Rien ne s\'ouvre ? Appelez-nous au <a href="tel:+33752502490">07 52 50 24 90</a> ou au <a href="tel:+33746368935">07 46 36 89 35</a>, ou écrivez à ' +
-          '<a href="mailto:kayelisknet@gmail.com">kayelisknet@gmail.com</a>.';
-        status.classList.add('show');
+
+      function viaMailto(intro) {
+        window.location.href = 'mailto:' + form.getAttribute('data-mailto') +
+          '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        showStatus(form, intro + ' ' + FALLBACK_HELP, true);
       }
+      var key = form.getAttribute('data-w3f');
+      if (!key || !window.fetch) {
+        viaMailto("Votre messagerie s'ouvre avec votre demande préremplie : il ne vous reste qu'à l'envoyer.");
+        return;
+      }
+      var payload = { access_key: key, subject: subject, from_name: "Site Kayeli's King Net", page: location.pathname };
+      lines.forEach(function (l) { payload[l[0]] = l[1]; });
+      if (flagged) payload['Contrôle anti-robot'] = 'Champ piège rempli : demande à vérifier';
+      var email = form.elements.email && form.elements.email.value.trim();
+      if (email) payload.replyto = email;
+
+      var btn = $('button[type="submit"]', form);
+      var label = btn ? btn.innerHTML : '';
+      sending = true;
+      if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (res) {
+          if (!res || !res.success) throw new Error((res && res.message) || 'Envoi refusé');
+          showStatus(form, '<strong>Merci, votre demande a bien été envoyée&nbsp;!</strong> ' +
+            'Nous vous recontactons très rapidement. Pour une urgence : <a href="tel:+33752502490">07 52 50 24 90</a> ou ' +
+            '<a href="tel:+33746368935">07 46 36 89 35</a>.');
+          if (btn) { btn.innerHTML = label; btn.disabled = true; }
+        })
+        .catch(function () {
+          sending = false;
+          if (btn) { btn.innerHTML = label; btn.disabled = false; }
+          viaMailto("L'envoi automatique n'a pas abouti : votre messagerie s'ouvre avec votre demande préremplie.");
+        });
     });
   });
   /* ---------- Choix du numéro à appeler ---------- */

@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEL1, TEL1H = "+33752502490", "07 52 50 24 90"
 TEL2, TEL2H = "+33746368935", "07 46 36 89 35"
 EMAIL = "kayelisknet@gmail.com"
+# Clé publique Web3Forms (envoi des formulaires par e-mail, offre gratuite 250 envois/mois)
+W3F_KEY = "b40d099d-faf8-4975-8664-4525f90e062d"
 P = "assets/img/photos/"
 
 
@@ -656,7 +658,7 @@ def devis():
 <section class="section" style="padding-top:0">
   <div class="container form-shell overlap">
     <div class="form-card reveal">
-      <form data-mailto="{EMAIL}" data-subject="Demande de devis" data-steps novalidate>
+      <form data-mailto="{EMAIL}" data-w3f="{W3F_KEY}" data-subject="Demande de devis" data-steps novalidate>
         <ol class="stepper" aria-label="Étapes du formulaire">
           <li class="current" aria-current="step"><div class="bar"><span></span></div><span class="lbl">1. Votre besoin</span></li>
           <li><div class="bar"><span></span></div><span class="lbl">2. Le lieu</span></li>
@@ -779,7 +781,7 @@ def contact():
   <div class="container form-shell">
     <div class="form-card reveal">
       <h2>Envoyez-nous un message</h2>
-      <form data-mailto="{EMAIL}" data-subject="Message depuis le site" novalidate>
+      <form data-mailto="{EMAIL}" data-w3f="{W3F_KEY}" data-subject="Message depuis le site" novalidate>
         <div class="form-grid">
           <div class="field"><label for="c-nom">Nom <span class="req">*</span></label><input id="c-nom" name="nom" data-label="Nom" autocomplete="name" required><p class="err">Indiquez votre nom.</p></div>
           <div class="field"><label for="c-tel">Téléphone</label><input id="c-tel" name="tel" type="tel" data-label="Téléphone" autocomplete="tel"></div>
