@@ -37,13 +37,13 @@ function init(host) {
   camera.position.set(0, 1.55, 6.2);
   camera.lookAt(0, 0.62, 0);
 
-  const key = new DirectionalLight(0xfff1c4, 2.4); key.position.set(3, 5, 4); scene.add(key);
+  const key = new DirectionalLight(0xfff0d8, 2.4); key.position.set(3, 5, 4); scene.add(key);
   const rim = new DirectionalLight(0x6f8cff, 1.6); rim.position.set(-4, 2, -3); scene.add(rim);
   const spark = new PointLight(0xffffff, 18, 10); spark.position.set(1.5, 2.2, 3); scene.add(spark);
 
   /* ---------- Matériaux ---------- */
-  const gold = new MeshPhysicalMaterial({ color: 0xffc61f, metalness: 1, roughness: 0.13, clearcoat: 0.5, clearcoatRoughness: 0.1, envMapIntensity: 1.35, side: DoubleSide });
-  const goldDark = new MeshPhysicalMaterial({ color: 0xe8a200, metalness: 1, roughness: 0.32, envMapIntensity: 0.9, side: DoubleSide });
+  const gold = new MeshPhysicalMaterial({ color: 0xe0aa4e, metalness: 1, roughness: 0.13, clearcoat: 0.5, clearcoatRoughness: 0.1, envMapIntensity: 1.35, side: DoubleSide });
+  const goldDark = new MeshPhysicalMaterial({ color: 0xa8752f, metalness: 1, roughness: 0.32, envMapIntensity: 0.9, side: DoubleSide });
   const diamond = new MeshPhysicalMaterial({ color: 0xdfe9ff, metalness: 0.85, roughness: 0, iridescence: 1, iridescenceIOR: 2.2, iridescenceThicknessRange: [200, 900], clearcoat: 1, envMapIntensity: 2.6, flatShading: true });
   const sapphire = new MeshPhysicalMaterial({ color: 0x0f34d8, metalness: 0.55, roughness: 0.02, iridescence: 0.6, iridescenceIOR: 1.7, clearcoat: 1, envMapIntensity: 2.2, flatShading: true });
   const ruby = new MeshPhysicalMaterial({ color: 0xd0103a, metalness: 0.55, roughness: 0.02, iridescence: 0.5, clearcoat: 1, envMapIntensity: 2.2, flatShading: true });
@@ -157,7 +157,7 @@ function init(host) {
   const tex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,247,200,.75)'); g.addColorStop(1, 'rgba(255,220,80,0)');
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.18, 'rgba(255,240,205,.75)'); g.addColorStop(1, 'rgba(242,207,126,0)');
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,255,255,.9)';
     [[64, 2, 3, 124], [2, 64, 124, 3]].forEach(([a, b, w, h]) => {
@@ -182,7 +182,7 @@ function init(host) {
     dust.push(Math.sin(a) * r, -0.3 + Math.random() * 2.4, Math.cos(a) * r);
   }
   const dg = new BufferGeometry(); dg.setAttribute('position', new Float32BufferAttribute(dust, 3));
-  const dustPts = new Points(dg, new PointsMaterial({ color: 0xffd84a, size: 0.035, map: tex, transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0.9 }));
+  const dustPts = new Points(dg, new PointsMaterial({ color: 0xf2cf7e, size: 0.035, map: tex, transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0.9 }));
   scene.add(dustPts);
 
   /* ---------- Boucle ---------- */
